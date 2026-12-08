@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSite } from '../../../context/SiteContext';
 import { COLOR_PRESETS } from '../../../data/defaultData';
-import { Palette, Type, Layout, Sparkles, Check } from 'lucide-react';
+import { Palette, Type, Layout, Check } from 'lucide-react';
 
 export const ThemeCustomizerTab: React.FC = () => {
   const { theme, updateTheme } = useSite();
@@ -23,20 +23,20 @@ export const ThemeCustomizerTab: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pb-4 border-b border-purple-900/40">
-        <h3 className="text-base font-bold text-white flex items-center gap-2">
-          <Palette className="w-5 h-5 text-purple-400" />
+      <div className="pb-4 border-b border-[#e5ece8]">
+        <h3 className="text-base font-bold text-[#111c18] flex items-center gap-2">
+          <Palette className="w-5 h-5 text-[#1b4d3e]" />
           <span>디자인 & 테마 스타일 커스터마이저</span>
         </h3>
-        <p className="text-xs text-gray-400 mt-1">
-          브랜드 포인트 컬러, 폰트 스타일, 배경 명도, 로고 명칭을 자유롭게 커스터마이징할 수 있습니다.
+        <p className="text-xs text-slate-500 mt-1">
+          브랜드 포인트 컬러, 폰트 스타일, 화이트 배경 톤, 로고 명칭을 자유롭게 커스터마이징할 수 있습니다.
         </p>
       </div>
 
       {/* 1. Accent Color Customization */}
       <div className="space-y-4">
-        <label className="block text-xs font-bold text-purple-300 uppercase tracking-wider">
-          포인트 컬러 설정 (보라색 계열 럭셔리 팔레트 & 커스텀)
+        <label className="block text-xs font-bold text-[#1b4d3e] uppercase tracking-wider">
+          포인트 컬러 설정 (포레스트 그린 팔레트 & 커스텀)
         </label>
 
         {/* Color Presets */}
@@ -48,21 +48,21 @@ export const ThemeCustomizerTab: React.FC = () => {
                 key={preset.hex}
                 type="button"
                 onClick={() => handleSelectPreset(preset.hex, preset.name)}
-                className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all ${
+                className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all bg-white ${
                   isSelected
-                    ? 'bg-purple-950/60 border-purple-400 shadow-lg'
-                    : 'bg-[#141026] border-purple-500/20 hover:border-purple-500/50'
+                    ? 'border-[#1b4d3e] ring-1 ring-[#1b4d3e]/25 shadow-sm'
+                    : 'border-[#dce5df] hover:border-[#1b4d3e]/45'
                 }`}
               >
                 <div
                   className="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-white"
-                  style={{ backgroundColor: preset.hex, boxShadow: `0 0 12px ${preset.glow}` }}
+                  style={{ backgroundColor: preset.hex, boxShadow: `0 0 10px ${preset.glow}` }}
                 >
                   {isSelected && <Check className="w-3.5 h-3.5" />}
                 </div>
                 <div className="truncate">
-                  <div className="text-xs font-semibold text-white truncate">{preset.name}</div>
-                  <div className="text-[10px] text-gray-400 font-mono">{preset.hex}</div>
+                  <div className="text-xs font-semibold text-[#111c18] truncate">{preset.name}</div>
+                  <div className="text-[10px] text-slate-500 font-mono">{preset.hex}</div>
                 </div>
               </button>
             );
@@ -70,7 +70,7 @@ export const ThemeCustomizerTab: React.FC = () => {
         </div>
 
         {/* Direct Color Picker & HEX Input */}
-        <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#141026] border border-purple-500/25 max-w-sm">
+        <div className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-[#dce5df] max-w-sm">
           <input
             type="color"
             value={theme.accentColor}
@@ -81,76 +81,76 @@ export const ThemeCustomizerTab: React.FC = () => {
             className="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0"
           />
           <div className="flex-1">
-            <span className="block text-[10px] text-gray-400 font-medium">직접 색상 코드 입력 (HEX)</span>
+            <span className="block text-[10px] text-slate-500 font-medium">직접 색상 코드 입력 (HEX)</span>
             <input
               type="text"
               value={customHex}
               onChange={handleCustomHexChange}
-              placeholder="#a855f7"
-              className="bg-transparent text-xs text-white font-mono focus:outline-none w-full"
+              placeholder="#1b4d3e"
+              className="bg-transparent text-xs text-[#111c18] font-mono focus:outline-none w-full"
             />
           </div>
         </div>
       </div>
 
       {/* 2. Logo Branding Customization */}
-      <div className="space-y-4 pt-4 border-t border-purple-950/50">
-        <label className="block text-xs font-bold text-purple-300 uppercase tracking-wider">
+      <div className="space-y-4 pt-4 border-t border-[#e5ece8]">
+        <label className="block text-xs font-bold text-[#1b4d3e] uppercase tracking-wider">
           브랜드 로고 명칭 및 서브텍스트
         </label>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs text-gray-400 mb-1">메인 브랜드 로고 텍스트</label>
+            <label className="block text-xs text-slate-600 mb-1 font-medium">메인 브랜드 로고 텍스트</label>
             <input
               type="text"
               value={theme.logoText}
               onChange={e => updateTheme({ logoText: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#141026] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-gray-400 mb-1">영문 서브 슬로건</label>
+            <label className="block text-xs text-slate-600 mb-1 font-medium">영문 서브 슬로건</label>
             <input
               type="text"
               value={theme.logoSubtext}
               onChange={e => updateTheme({ logoSubtext: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#141026] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
             />
           </div>
         </div>
       </div>
 
-      {/* 3. Dark Theme Mood & Font Style */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-purple-950/50">
+      {/* 3. White Theme Mood & Font Style */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#e5ece8]">
         {/* Background Mood */}
         <div>
-          <label className="block text-xs font-bold text-purple-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <Layout className="w-4 h-4 text-purple-400" />
-            <span>배경 다크 테마 깊이</span>
+          <label className="block text-xs font-bold text-[#1b4d3e] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <Layout className="w-4 h-4 text-[#1b4d3e]" />
+            <span>화이트 배경 톤 깊이</span>
           </label>
           <div className="space-y-2">
             {[
-              { id: 'obsidian', label: '딥 옵시디언 블랙 (#07070a - 추천)', desc: '압도적인 블랙 대비감' },
-              { id: 'charcoal', label: '미드나잇 차콜 (#0f0e17)', desc: '부드러운 하이엔드 톤' },
-              { id: 'violet', label: '바이올렛 나이트 (#0e081c)', desc: '보랏빛 무드가 감도는 톤' },
+              { id: 'pure-white', label: '퓨어 화이트 (#ffffff - 추천)', desc: '가장 깔끔하고 밝은 순백색 캔버스' },
+              { id: 'ivory-mist', label: '아이보리 미스트 (#fafbfa)', desc: '눈이 편안한 소프트 오프화이트 톤' },
+              { id: 'soft-sage', label: '보타닉 세이지 미스트 (#f4f7f5)', desc: '은은한 포레스트 세이지 감성 톤' },
             ].map(mood => (
               <button
                 key={mood.id}
                 type="button"
                 onClick={() => updateTheme({ bgDepth: mood.id as any })}
-                className={`w-full p-2.5 rounded-xl text-left border text-xs transition-all flex items-center justify-between ${
+                className={`w-full p-2.5 rounded-xl text-left border text-xs transition-all flex items-center justify-between bg-white ${
                   theme.bgDepth === mood.id
-                    ? 'bg-purple-950/50 border-purple-400 text-white'
-                    : 'bg-[#141026] border-purple-500/20 text-gray-400 hover:text-white'
+                    ? 'border-[#1b4d3e] ring-1 ring-[#1b4d3e]/20 text-[#111c18]'
+                    : 'border-[#dce5df] text-slate-600 hover:text-[#111c18]'
                 }`}
               >
                 <div>
                   <div className="font-semibold">{mood.label}</div>
-                  <div className="text-[10px] text-gray-500">{mood.desc}</div>
+                  <div className="text-[10px] text-slate-500">{mood.desc}</div>
                 </div>
-                {theme.bgDepth === mood.id && <Check className="w-4 h-4 text-purple-400" />}
+                {theme.bgDepth === mood.id && <Check className="w-4 h-4 text-[#1b4d3e]" />}
               </button>
             ))}
           </div>
@@ -158,8 +158,8 @@ export const ThemeCustomizerTab: React.FC = () => {
 
         {/* Font Family */}
         <div>
-          <label className="block text-xs font-bold text-purple-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <Type className="w-4 h-4 text-purple-400" />
+          <label className="block text-xs font-bold text-[#1b4d3e] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <Type className="w-4 h-4 text-[#1b4d3e]" />
             <span>대표 폰트 스타일</span>
           </label>
           <div className="space-y-2">
@@ -172,17 +172,17 @@ export const ThemeCustomizerTab: React.FC = () => {
                 key={font.id}
                 type="button"
                 onClick={() => updateTheme({ fontFamily: font.id as any })}
-                className={`w-full p-2.5 rounded-xl text-left border text-xs transition-all flex items-center justify-between ${
+                className={`w-full p-2.5 rounded-xl text-left border text-xs transition-all flex items-center justify-between bg-white ${
                   theme.fontFamily === font.id
-                    ? 'bg-purple-950/50 border-purple-400 text-white'
-                    : 'bg-[#141026] border-purple-500/20 text-gray-400 hover:text-white'
+                    ? 'border-[#1b4d3e] ring-1 ring-[#1b4d3e]/20 text-[#111c18]'
+                    : 'border-[#dce5df] text-slate-600 hover:text-[#111c18]'
                 }`}
               >
                 <div>
                   <div className="font-semibold">{font.label}</div>
-                  <div className="text-[10px] text-gray-500">{font.desc}</div>
+                  <div className="text-[10px] text-slate-500">{font.desc}</div>
                 </div>
-                {theme.fontFamily === font.id && <Check className="w-4 h-4 text-purple-400" />}
+                {theme.fontFamily === font.id && <Check className="w-4 h-4 text-[#1b4d3e]" />}
               </button>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSite } from '../../../context/SiteContext';
 import { InquirySubmission } from '../../../types';
-import { UserCheck, Download, Trash2, Phone, Calendar, Mail, MessageSquare, ExternalLink, CheckCircle2, Send, Globe, ShieldCheck } from 'lucide-react';
+import { UserCheck, Download, Trash2, Phone, Calendar, Mail, MessageSquare, ExternalLink, Send, ShieldCheck } from 'lucide-react';
 
 export const InquiriesTab: React.FC = () => {
   const { inquiries, updateInquiryStatus, deleteInquiry, showToast, content } = useSite();
@@ -36,7 +36,7 @@ export const InquiriesTab: React.FC = () => {
       } else {
         showToast(`Formspree 응답 상태코드: ${res.status} (연동 설정 확인)`);
       }
-    } catch (e) {
+    } catch {
       showToast('Formspree 테스트 전송 중 통신 오류가 발생했습니다.');
     } finally {
       setTestingFormspree(false);
@@ -76,36 +76,36 @@ export const InquiriesTab: React.FC = () => {
   const getStatusStyle = (status: InquirySubmission['status']) => {
     switch (status) {
       case '신규접수':
-        return 'bg-purple-600/30 text-purple-300 border-purple-500/40';
+        return 'bg-[#eef5f2] text-[#1b4d3e] border-[#1b4d3e]/30';
       case '상담완료':
-        return 'bg-green-600/30 text-green-300 border-green-500/40';
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
       case '보류':
-        return 'bg-amber-600/30 text-amber-300 border-amber-500/40';
+        return 'bg-amber-50 text-amber-700 border-amber-200';
       default:
-        return 'bg-gray-700 text-gray-300';
+        return 'bg-slate-100 text-slate-700 border-slate-200';
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Formspree Integration Card */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-950/70 via-[#15102a] to-emerald-950/30 border border-purple-500/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
+      <div className="p-4 sm:p-5 rounded-2xl bg-[#f4f7f5] border border-[#d1ddd6] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#1b4d3e] text-white flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-sm font-bold text-white">Formspree 실시간 데이터 수집 연동</h4>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <h4 className="text-sm font-bold text-[#111c18]">Formspree 실시간 데이터 수집 연동</h4>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#eef5f2] text-[#1b4d3e] text-[10px] font-bold border border-[#1b4d3e]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1b4d3e]" />
                 활성화됨
               </span>
             </div>
-            <p className="text-xs text-purple-200/80 mt-0.5 break-all">
-              수집 엔드포인트: <span className="font-mono text-white underline">{formspreeUrl}</span>
+            <p className="text-xs text-slate-700 mt-0.5 break-all">
+              수집 엔드포인트: <span className="font-mono text-[#1b4d3e] font-semibold underline">{formspreeUrl}</span>
             </p>
-            <p className="text-[11px] text-gray-400 mt-1">
+            <p className="text-[11px] text-slate-500 mt-1">
               방문자가 홈페이지에서 관심고객 사전등록 또는 상담을 신청하면 해당 Formspree 계정으로 실시간 자동 전송됩니다.
             </p>
           </div>
@@ -116,16 +116,16 @@ export const InquiriesTab: React.FC = () => {
             type="button"
             onClick={handleTestFormspree}
             disabled={testingFormspree}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1f1938] hover:bg-purple-900/60 border border-purple-500/35 text-purple-200 hover:text-white text-xs font-semibold transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#eef5f2] border border-[#d1ddd6] text-[#1b4d3e] text-xs font-semibold transition-all disabled:opacity-50"
           >
-            <Send className="w-3.5 h-3.5 text-purple-400" />
+            <Send className="w-3.5 h-3.5 text-[#1b4d3e]" />
             <span>{testingFormspree ? '전송 확인 중...' : '연동 테스트 전송'}</span>
           </button>
           <a
             href="https://formspree.io/forms/xeaalndz/submissions"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-md hover:scale-105"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1b4d3e] hover:bg-[#143d30] text-white text-xs font-bold transition-all shadow-sm"
           >
             <span>Formspree 수신함 보기</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -134,29 +134,29 @@ export const InquiriesTab: React.FC = () => {
       </div>
 
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-purple-900/40">
+      <div className="flex items-center justify-between pb-4 border-b border-[#e5ece8]">
         <div>
-          <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <UserCheck className="w-5 h-5 text-purple-400" />
+          <h3 className="text-base font-bold text-[#111c18] flex items-center gap-2">
+            <UserCheck className="w-5 h-5 text-[#1b4d3e]" />
             <span>VIP 관심고객 및 상담 접수 현황 ({inquiries.length}건)</span>
           </h3>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             홈페이지에서 신청된 VIP 사전 관람 및 분양 상담 고객 명단을 관리합니다. (Formspree 실시간 수집 + 로컬 백업)
           </p>
         </div>
 
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-950/50 hover:bg-purple-900/60 border border-purple-500/30 text-purple-200 text-xs font-semibold transition-all hover:text-white"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#eef5f2] border border-[#dce5df] text-[#1b4d3e] text-xs font-semibold transition-all"
         >
-          <Download className="w-4 h-4 text-purple-400" />
+          <Download className="w-4 h-4 text-[#1b4d3e]" />
           <span>Excel / CSV 다운로드</span>
         </button>
       </div>
 
       {/* Inquiries List */}
       {inquiries.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-[#141026] border border-purple-500/20 text-gray-400 text-sm">
+        <div className="p-12 text-center rounded-2xl bg-white border border-[#dce5df] text-slate-500 text-sm">
           현재 접수된 관심고객 상담 내역이 없습니다.
         </div>
       ) : (
@@ -164,33 +164,33 @@ export const InquiriesTab: React.FC = () => {
           {inquiries.map((item) => (
             <div
               key={item.id}
-              className="p-4 sm:p-5 rounded-2xl bg-[#141026] border border-purple-500/20 hover:border-purple-500/40 transition-all space-y-3"
+              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#dce5df] hover:border-[#1b4d3e]/40 transition-all space-y-3 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/30 text-purple-400 flex items-center justify-center font-bold text-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#eef5f2] border border-[#1b4d3e]/20 text-[#1b4d3e] flex items-center justify-center font-bold text-sm">
                     {item.name.slice(0, 1)}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-sm text-white">{item.name}</span>
+                      <span className="font-bold text-sm text-[#111c18]">{item.name}</span>
                       <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${getStatusStyle(item.status)}`}>
                         {item.status}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-gray-400 mt-0.5 flex-wrap">
-                      <a href={`tel:${item.phone}`} className="hover:text-purple-300 flex items-center gap-1 font-mono">
-                        <Phone className="w-3 h-3 text-purple-400" />
+                    <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5 flex-wrap">
+                      <a href={`tel:${item.phone}`} className="hover:text-[#1b4d3e] flex items-center gap-1 font-mono">
+                        <Phone className="w-3 h-3 text-[#1b4d3e]" />
                         {item.phone}
                       </a>
                       {item.email && (
                         <span className="flex items-center gap-1">
-                          <Mail className="w-3 h-3 text-purple-400" />
+                          <Mail className="w-3 h-3 text-[#1b4d3e]" />
                           {item.email}
                         </span>
                       )}
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3 text-purple-400" />
+                        <Calendar className="w-3 h-3 text-[#1b4d3e]" />
                         {item.createdAt}
                       </span>
                     </div>
@@ -202,7 +202,7 @@ export const InquiriesTab: React.FC = () => {
                   <select
                     value={item.status}
                     onChange={e => updateInquiryStatus(item.id, e.target.value as InquirySubmission['status'])}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#0e0c1a] border border-purple-500/30 text-xs text-white focus:outline-none focus:border-purple-400"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#f8faf9] border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
                   >
                     <option value="신규접수">신규접수</option>
                     <option value="상담완료">상담완료</option>
@@ -214,7 +214,7 @@ export const InquiriesTab: React.FC = () => {
                         deleteInquiry(item.id);
                       }
                     }}
-                    className="p-1.5 rounded-lg bg-[#1a142e] border border-purple-500/20 text-red-400 hover:text-red-200 transition-colors"
+                    className="p-1.5 rounded-lg bg-[#f8faf9] border border-[#dce5df] text-rose-600 hover:bg-rose-50 transition-colors"
                     title="삭제"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -223,21 +223,21 @@ export const InquiriesTab: React.FC = () => {
               </div>
 
               {/* Preferences details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-black/30 p-3 rounded-xl border border-purple-950/60">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-[#f8faf9] p-3 rounded-xl border border-[#e5ece8]">
                 <div>
-                  <span className="text-gray-400">관심 평형: </span>
-                  <span className="text-purple-300 font-medium">{item.preferredType}</span>
+                  <span className="text-slate-500">관심 평형: </span>
+                  <span className="text-[#1b4d3e] font-semibold">{item.preferredType}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400">상담 희망 시간: </span>
-                  <span className="text-white font-medium">{item.preferredTime}</span>
+                  <span className="text-slate-500">상담 희망 시간: </span>
+                  <span className="text-[#111c18] font-medium">{item.preferredTime}</span>
                 </div>
               </div>
 
               {/* Message if any */}
               {item.message && (
-                <div className="text-xs text-gray-300 bg-purple-950/20 p-2.5 rounded-lg border border-purple-500/15 flex items-start gap-2">
-                  <MessageSquare className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-700 bg-[#f4f7f5] p-2.5 rounded-lg border border-[#e5ece8] flex items-start gap-2">
+                  <MessageSquare className="w-3.5 h-3.5 text-[#1b4d3e] shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{item.message}</span>
                 </div>
               )}

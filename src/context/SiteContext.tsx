@@ -86,7 +86,7 @@ interface SiteContextType {
 const SiteContext = createContext<SiteContextType | undefined>(undefined);
 
 const STORAGE_KEYS = {
-  THEME: 'dongtan_gwen160_v6_theme',
+  THEME: 'dongtan_gwen160_v8_theme',
   CONTENT: 'dongtan_gwen160_v16_content',
   PREMIUMS: 'dongtan_gwen160_v9_premiums',
   UNITS: 'dongtan_gwen160_v13_units',

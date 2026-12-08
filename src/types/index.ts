@@ -59,9 +59,9 @@ export interface InquirySubmission {
 }
 
 export interface ThemeConfig {
-  accentColor: string; // e.g. #a855f7
+  accentColor: string; // e.g. #1b4d3e
   accentColorName: string;
-  bgDepth: 'obsidian' | 'charcoal' | 'violet';
+  bgDepth: 'pure-white' | 'ivory-mist' | 'soft-sage' | 'obsidian' | 'charcoal' | 'violet';
   fontFamily: 'pretendard' | 'cinzel' | 'montserrat';
   borderRadius: 'sm' | 'md' | 'lg';
   logoText: string;

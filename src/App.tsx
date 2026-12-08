@@ -26,13 +26,13 @@ const AppContent: React.FC = () => {
   // Dynamic background style based on theme.bgDepth
   const getBgStyle = () => {
     switch (theme.bgDepth) {
-      case 'charcoal':
-        return 'bg-[#0e0e16]';
-      case 'violet':
-        return 'bg-[#0c0818]';
-      case 'obsidian':
+      case 'ivory-mist':
+        return 'bg-[#fafbfa]';
+      case 'soft-sage':
+        return 'bg-[#f4f7f5]';
+      case 'pure-white':
       default:
-        return 'bg-[#07070a]';
+        return 'bg-white';
     }
   };
 
@@ -51,7 +51,7 @@ const AppContent: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen text-slate-100 ${getBgStyle()} ${getFontClass()} transition-colors duration-300 relative selection:bg-purple-600 selection:text-white`}
+      className={`min-h-screen text-[#111c18] ${getBgStyle()} ${getFontClass()} transition-colors duration-300 relative selection:bg-[#1b4d3e] selection:text-white`}
       style={{
         // Define root accent variables for reactive color adjustments
         ['--color-accent' as any]: theme.accentColor,

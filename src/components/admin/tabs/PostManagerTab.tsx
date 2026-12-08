@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
 import { useSite } from '../../../context/SiteContext';
 import { Post } from '../../../types';
-import { Plus, Edit2, Trash2, Pin, PinOff, Eye, Image as ImageIcon, Check } from 'lucide-react';
+import { Plus, Edit2, Trash2, Pin, PinOff, Image as ImageIcon, Check } from 'lucide-react';
 
 const CATEGORIES: Post['category'][] = ['공지사항', '분양일정', '프리미엄소식', '보도자료', '현장스케치'];
 
 export const PostManagerTab: React.FC = () => {
-  const { posts, addPost, updatePost, deletePost, showToast } = useSite();
+  const { posts, addPost, updatePost, deletePost } = useSite();
   const [editingPostId, setEditingPostId] = useState<string | null>(null);
   const [isCreating, setIsCreating] = useState(false);
 
-  // Form states
   const [formData, setFormData] = useState({
     title: '',
     category: '공지사항' as Post['category'],
@@ -98,17 +97,17 @@ export const PostManagerTab: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header bar */}
-      <div className="flex items-center justify-between pb-4 border-b border-purple-900/40">
+      <div className="flex items-center justify-between pb-4 border-b border-[#e5ece8]">
         <div>
-          <h3 className="text-base font-bold text-white">게시글 및 분양소식 관리 시스템</h3>
-          <p className="text-xs text-gray-400">
+          <h3 className="text-base font-bold text-[#111c18]">게시글 및 분양소식 관리 시스템</h3>
+          <p className="text-xs text-slate-500">
             공지사항, 보도자료, 현장 스케치를 손쉽게 등록하고 관리하세요.
           </p>
         </div>
         {!isCreating && !editingPostId && (
           <button
             onClick={startCreate}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-md active:scale-95"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1b4d3e] hover:bg-[#143d30] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
           >
             <Plus className="w-4 h-4" />
             <span>새 게시글 작성</span>
@@ -116,30 +115,29 @@ export const PostManagerTab: React.FC = () => {
         )}
       </div>
 
-      {/* Editor Form (Create or Edit Mode) */}
+      {/* Editor Form */}
       {(isCreating || editingPostId) && (
-        <form onSubmit={handleSave} className="p-5 rounded-2xl bg-[#141026] border border-purple-500/30 space-y-4 animate-fade-in">
-          <div className="flex items-center justify-between pb-3 border-b border-purple-900/40">
-            <h4 className="text-sm font-bold text-purple-300">
+        <form onSubmit={handleSave} className="p-5 rounded-2xl bg-white border border-[#dce5df] shadow-sm space-y-4 animate-fade-in">
+          <div className="flex items-center justify-between pb-3 border-b border-[#e5ece8]">
+            <h4 className="text-sm font-bold text-[#1b4d3e]">
               {editingPostId ? '게시글 수정하기' : '새 게시글 작성하기'}
             </h4>
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs text-gray-400 hover:text-white"
+              className="text-xs text-slate-500 hover:text-[#111c18]"
             >
               취소
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {/* Category */}
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1">카테고리</label>
+              <label className="block text-xs font-medium text-slate-600 mb-1">카테고리</label>
               <select
                 value={formData.category}
                 onChange={e => setFormData(prev => ({ ...prev, category: e.target.value as Post['category'] }))}
-                className="w-full px-3 py-2 rounded-lg bg-[#0e0c1a] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400"
+                className="w-full px-3 py-2 rounded-lg bg-[#f8faf9] border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
               >
                 {CATEGORIES.map(c => (
                   <option key={c} value={c}>
@@ -149,35 +147,32 @@ export const PostManagerTab: React.FC = () => {
               </select>
             </div>
 
-            {/* Author */}
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1">작성자</label>
+              <label className="block text-xs font-medium text-slate-600 mb-1">작성자</label>
               <input
                 type="text"
                 value={formData.author}
                 onChange={e => setFormData(prev => ({ ...prev, author: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg bg-[#0e0c1a] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400"
+                className="w-full px-3 py-2 rounded-lg bg-[#f8faf9] border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
               />
             </div>
 
-            {/* Pinned switch */}
             <div className="flex items-center pt-6">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-gray-300">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700">
                 <input
                   type="checkbox"
                   checked={formData.isPinned}
                   onChange={e => setFormData(prev => ({ ...prev, isPinned: e.target.checked }))}
-                  className="rounded text-purple-600 focus:ring-purple-500 bg-[#0e0c1a] border-gray-600"
+                  className="rounded accent-[#1b4d3e] bg-white border-slate-300"
                 />
-                <span className="font-semibold text-amber-300">★ 상단 고정 (주요 공지)</span>
+                <span className="font-semibold text-amber-700">★ 상단 고정 (주요 공지)</span>
               </label>
             </div>
           </div>
 
-          {/* Title */}
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
-              게시글 제목 <span className="text-purple-400">*</span>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              게시글 제목 <span className="text-[#1b4d3e]">*</span>
             </label>
             <input
               type="text"
@@ -185,30 +180,28 @@ export const PostManagerTab: React.FC = () => {
               placeholder="예: [공지] 동탄그웬 160 모델하우스 오픈 안내"
               value={formData.title}
               onChange={e => setFormData(prev => ({ ...prev, title: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-[#0e0c1a] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400"
+              className="w-full px-3 py-2 rounded-lg bg-[#f8faf9] border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
             />
           </div>
 
-          {/* Thumbnail URL */}
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
+            <label className="block text-xs font-medium text-slate-600 mb-1">
               대표 썸네일 이미지 URL (선택)
             </label>
             <div className="flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-purple-400 shrink-0" />
+              <ImageIcon className="w-4 h-4 text-[#1b4d3e] shrink-0" />
               <input
                 type="url"
-                placeholder="https://images.unsplash.com/photo-..."
+                placeholder="https://..."
                 value={formData.imageUrl}
                 onChange={e => setFormData(prev => ({ ...prev, imageUrl: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg bg-[#0e0c1a] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400"
+                className="w-full px-3 py-2 rounded-lg bg-[#f8faf9] border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
               />
             </div>
           </div>
 
-          {/* Summary */}
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
+            <label className="block text-xs font-medium text-slate-600 mb-1">
               한 줄 요약 (목록에 노출)
             </label>
             <input
@@ -216,14 +209,13 @@ export const PostManagerTab: React.FC = () => {
               placeholder="게시글의 핵심 내용을 간략히 요약해 주세요."
               value={formData.summary}
               onChange={e => setFormData(prev => ({ ...prev, summary: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-[#0e0c1a] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400"
+              className="w-full px-3 py-2 rounded-lg bg-[#f8faf9] border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e]"
             />
           </div>
 
-          {/* Body Content */}
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
-              게시글 본문 내용 <span className="text-purple-400">*</span>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              게시글 본문 내용 <span className="text-[#1b4d3e]">*</span>
             </label>
             <textarea
               required
@@ -231,22 +223,21 @@ export const PostManagerTab: React.FC = () => {
               placeholder="게시글 상세 내용을 입력하세요."
               value={formData.content}
               onChange={e => setFormData(prev => ({ ...prev, content: e.target.value }))}
-              className="w-full px-3 py-2.5 rounded-lg bg-[#0e0c1a] border border-purple-500/25 text-xs text-white focus:outline-none focus:border-purple-400 resize-y font-light leading-relaxed"
+              className="w-full px-3 py-2.5 rounded-lg bg-[#f8faf9] border border-[#d1ddd6] text-xs text-[#111c18] focus:outline-none focus:border-[#1b4d3e] resize-y leading-relaxed"
             />
           </div>
 
-          {/* Submit buttons */}
           <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={resetForm}
-              className="px-4 py-2 rounded-lg bg-[#1e1933] text-gray-300 hover:text-white text-xs"
+              className="px-4 py-2 rounded-lg bg-[#f4f7f5] text-slate-600 hover:text-[#111c18] text-xs"
             >
               취소
             </button>
             <button
               type="submit"
-              className="flex items-center gap-1.5 px-5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-md"
+              className="flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#1b4d3e] hover:bg-[#143d30] text-white text-xs font-bold transition-all shadow-sm"
             >
               <Check className="w-4 h-4" />
               <span>{editingPostId ? '수정 완료' : '게시글 등록하기'}</span>
@@ -256,9 +247,9 @@ export const PostManagerTab: React.FC = () => {
       )}
 
       {/* Posts Table List */}
-      <div className="rounded-xl border border-purple-500/20 overflow-hidden">
+      <div className="rounded-xl border border-[#dce5df] overflow-hidden bg-white">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#141026] text-gray-400 border-b border-purple-900/40">
+          <thead className="bg-[#f4f7f5] text-slate-600 border-b border-[#e5ece8]">
             <tr>
               <th className="py-3 px-3">분류</th>
               <th className="py-3 px-3">제목</th>
@@ -267,36 +258,34 @@ export const PostManagerTab: React.FC = () => {
               <th className="py-3 px-3 text-right">관리</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-purple-950/40 text-gray-300">
+          <tbody className="divide-y divide-[#eef2ef] text-slate-700">
             {posts.map(post => (
-              <tr key={post.id} className="hover:bg-purple-950/20 transition-colors">
+              <tr key={post.id} className="hover:bg-[#f8faf9] transition-colors">
                 <td className="py-3 px-3 whitespace-nowrap">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-900/50 text-purple-300 border border-purple-500/30">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#eef5f2] text-[#1b4d3e] border border-[#1b4d3e]/20">
                     {post.category}
                   </span>
                 </td>
                 <td className="py-3 px-3 max-w-xs sm:max-w-md">
                   <div className="flex items-center gap-1.5">
-                    {post.isPinned && <Pin className="w-3 h-3 text-amber-400 shrink-0 fill-current" />}
-                    <span className="font-medium text-white truncate">{post.title}</span>
+                    {post.isPinned && <Pin className="w-3 h-3 text-amber-600 shrink-0 fill-current" />}
+                    <span className="font-medium text-[#111c18] truncate">{post.title}</span>
                   </div>
                 </td>
-                <td className="py-3 px-3 text-gray-400 hidden sm:table-cell whitespace-nowrap">
+                <td className="py-3 px-3 text-slate-500 hidden sm:table-cell whitespace-nowrap">
                   {post.date}
                 </td>
-                <td className="py-3 px-3 text-gray-400 hidden sm:table-cell whitespace-nowrap">
+                <td className="py-3 px-3 text-slate-500 hidden sm:table-cell whitespace-nowrap tabular-nums">
                   {post.views}
                 </td>
                 <td className="py-3 px-3 text-right whitespace-nowrap">
                   <div className="flex items-center justify-end gap-1.5">
                     <button
-                      onClick={() =>
-                        updatePost(post.id, { isPinned: !post.isPinned })
-                      }
+                      onClick={() => updatePost(post.id, { isPinned: !post.isPinned })}
                       className={`p-1.5 rounded-lg border text-xs transition-colors ${
                         post.isPinned
-                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                          : 'bg-[#171229] text-gray-400 border-purple-500/20 hover:text-white'
+                          ? 'bg-amber-50 text-amber-700 border-amber-200'
+                          : 'bg-[#f8faf9] text-slate-500 border-[#dce5df] hover:text-[#111c18]'
                       }`}
                       title={post.isPinned ? '고정 해제' : '상단 고정'}
                     >
@@ -304,14 +293,14 @@ export const PostManagerTab: React.FC = () => {
                     </button>
                     <button
                       onClick={() => startEdit(post)}
-                      className="p-1.5 rounded-lg bg-[#171229] border border-purple-500/20 text-purple-300 hover:text-white hover:bg-purple-900/40 transition-colors"
+                      className="p-1.5 rounded-lg bg-[#f8faf9] border border-[#dce5df] text-[#1b4d3e] hover:bg-[#eef5f2] transition-colors"
                       title="수정"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => handleDelete(post.id, post.title)}
-                      className="p-1.5 rounded-lg bg-[#171229] border border-purple-500/20 text-red-400 hover:text-red-200 hover:bg-red-950/40 transition-colors"
+                      className="p-1.5 rounded-lg bg-[#f8faf9] border border-[#dce5df] text-rose-600 hover:bg-rose-50 transition-colors"
                       title="삭제"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

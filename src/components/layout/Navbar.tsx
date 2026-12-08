@@ -3,7 +3,6 @@ import { useSite } from '../../context/SiteContext';
 import {
   Phone,
   Share2,
-  Sliders,
   Menu,
   X,
   Sparkles,
@@ -56,8 +55,8 @@ export const Navbar: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#08070d]/92 backdrop-blur-md border-b border-purple-500/20 py-3 shadow-lg shadow-black/50'
-            : 'bg-gradient-to-b from-black/85 via-black/40 to-transparent py-4 sm:py-5'
+            ? 'bg-white/95 backdrop-blur-md border-b border-[#e2e8e4] py-3 shadow-sm'
+            : 'bg-white/85 backdrop-blur-md border-b border-[#e2e8e4]/60 py-4 sm:py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,15 +72,15 @@ export const Navbar: React.FC = () => {
             >
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-lg sm:text-xl tracking-tight text-white group-hover:text-purple-300 transition-colors">
+                  <span className="font-bold text-lg sm:text-xl tracking-tight text-[#111c18] group-hover:text-[#1b4d3e] transition-colors">
                     {theme.logoText || '동탄그웬 160'}
                   </span>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-[10px] font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#eef5f2] border border-[#1b4d3e]/25 text-[#1b4d3e] text-[10px] font-bold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1b4d3e]" />
                     잔여세대 선착순 분양중
                   </span>
                 </div>
-                <span className="text-[10px] sm:text-[11px] tracking-widest text-purple-300/80 font-montserrat uppercase">
+                <span className="text-[10px] sm:text-[11px] tracking-widest text-[#1b4d3e]/80 font-montserrat uppercase">
                   {theme.logoSubtext || 'High-End Private Residence'}
                 </span>
               </div>
@@ -94,7 +93,7 @@ export const Navbar: React.FC = () => {
                   key={link.name}
                   href={link.href}
                   onClick={e => handleNavClick(e, link.href)}
-                  className="px-3.5 py-2 text-sm font-medium text-gray-300 hover:text-white rounded-lg hover:bg-purple-950/30 hover:border hover:border-purple-500/25 transition-all"
+                  className="px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-[#1b4d3e] rounded-lg hover:bg-[#eef5f2] transition-all whitespace-nowrap shrink-0"
                 >
                   {link.name}
                 </a>
@@ -106,19 +105,18 @@ export const Navbar: React.FC = () => {
               {/* Phone CTA (Desktop) */}
               <a
                 href={`tel:${content.contact.phone.replace(/[^0-9]/g, '')}`}
-                className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-purple-950/40 border border-purple-500/30 hover:border-purple-400 text-purple-200 text-xs font-semibold hover:bg-purple-900/40 transition-all purple-glow-sm"
+                className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#f4f7f5] border border-[#d1ddd6] hover:border-[#1b4d3e]/50 text-[#1b4d3e] text-xs font-semibold hover:bg-[#e8f0eb] transition-all whitespace-nowrap shrink-0"
               >
-                <Phone className="w-3.5 h-3.5 text-purple-400" />
+                <Phone className="w-3.5 h-3.5 text-[#1b4d3e]" />
                 <span className="tracking-wide">{content.contact.phone}</span>
               </a>
 
               {/* VIP Registration CTA */}
               <button
                 onClick={() => setIsInquiryModalOpen(true)}
-                className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-lg transition-all active:scale-95"
+                className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all active:scale-95 whitespace-nowrap shrink-0"
                 style={{
-                  background: `linear-gradient(135deg, ${theme.accentColor}, #7e22ce)`,
-                  boxShadow: `0 4px 20px ${theme.accentColor}44`,
+                  background: `linear-gradient(135deg, ${theme.accentColor}, #12382c)`,
                 }}
               >
                 <UserCheck className="w-3.5 h-3.5" />
@@ -128,7 +126,7 @@ export const Navbar: React.FC = () => {
               {/* Share Button */}
               <button
                 onClick={() => setIsShareOpen(true)}
-                className="p-2.5 rounded-xl bg-[#141122] border border-purple-500/20 text-gray-300 hover:text-white hover:border-purple-400 transition-all"
+                className="p-2.5 rounded-xl bg-[#f4f7f5] border border-[#dce5df] text-slate-600 hover:text-[#1b4d3e] hover:border-[#1b4d3e]/40 transition-all"
                 title="공유하기"
               >
                 <Share2 className="w-4 h-4" />
@@ -137,17 +135,17 @@ export const Navbar: React.FC = () => {
               {/* Admin CMS Trigger Button */}
               <button
                 onClick={() => setIsAdminOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/50 text-purple-200 text-xs font-semibold transition-all hover:text-white group"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#eef5f2] hover:bg-[#dfece6] border border-[#1b4d3e]/25 text-[#1b4d3e] text-xs font-semibold transition-all group whitespace-nowrap shrink-0"
                 title="관리자 CMS 대시보드"
               >
-                <Lock className="w-3.5 h-3.5 text-purple-400 group-hover:scale-110 transition-transform" />
+                <Lock className="w-3.5 h-3.5 text-[#1b4d3e] group-hover:scale-110 transition-transform" />
                 <span className="hidden xs:inline">관리자 CMS</span>
               </button>
 
               {/* Mobile menu hamburger */}
               <button
                 onClick={() => setMobileMenuOpen(prev => !prev)}
-                className="lg:hidden p-2.5 rounded-xl bg-[#141122] border border-purple-500/20 text-gray-300 hover:text-white transition-all"
+                className="lg:hidden p-2.5 rounded-xl bg-[#f4f7f5] border border-[#dce5df] text-slate-700 hover:text-[#1b4d3e] transition-all"
                 aria-label="메뉴 열기"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -158,7 +156,7 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-x-0 top-[60px] bg-[#0c0a15]/98 border-b border-purple-500/30 p-5 shadow-2xl backdrop-blur-xl animate-fade-in z-50">
+          <div className="lg:hidden fixed inset-x-0 top-[60px] bg-white/98 border-b border-[#dce5df] p-5 shadow-xl backdrop-blur-xl animate-fade-in z-50">
             <div className="space-y-1 mb-5">
               {navLinks.map(link => {
                 const Icon = link.icon;
@@ -167,22 +165,22 @@ export const Navbar: React.FC = () => {
                     key={link.name}
                     href={link.href}
                     onClick={e => handleNavClick(e, link.href)}
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-200 hover:text-white hover:bg-purple-950/40 border border-transparent hover:border-purple-500/25 transition-all"
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:text-[#1b4d3e] hover:bg-[#eef5f2] border border-transparent transition-all"
                   >
-                    <Icon className="w-4 h-4 text-purple-400" />
+                    <Icon className="w-4 h-4 text-[#1b4d3e]" />
                     <span>{link.name}</span>
                   </a>
                 );
               })}
             </div>
 
-            <div className="pt-4 border-t border-purple-900/40 space-y-3">
+            <div className="pt-4 border-t border-[#e5ece8] space-y-3">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setIsInquiryModalOpen(true);
                 }}
-                className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-lg shadow-purple-600/40 flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-[#1b4d3e] hover:bg-[#143d30] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2"
               >
                 <UserCheck className="w-4 h-4" />
                 <span>관심고객 VIP 사전 등록</span>
@@ -191,7 +189,7 @@ export const Navbar: React.FC = () => {
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <a
                   href={`tel:${content.contact.phone.replace(/[^0-9]/g, '')}`}
-                  className="py-2.5 rounded-xl bg-[#181429] border border-purple-500/30 text-purple-300 flex items-center justify-center gap-1.5 font-semibold"
+                  className="py-2.5 rounded-xl bg-[#f4f7f5] border border-[#d1ddd6] text-[#1b4d3e] flex items-center justify-center gap-1.5 font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>전화상담</span>
@@ -201,9 +199,9 @@ export const Navbar: React.FC = () => {
                     setMobileMenuOpen(false);
                     setIsAdminOpen(true);
                   }}
-                  className="py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/30 text-purple-200 flex items-center justify-center gap-1.5 font-semibold"
+                  className="py-2.5 rounded-xl bg-[#eef5f2] border border-[#1b4d3e]/25 text-[#1b4d3e] flex items-center justify-center gap-1.5 font-semibold"
                 >
-                  <Lock className="w-3.5 h-3.5 text-purple-400" />
+                  <Lock className="w-3.5 h-3.5 text-[#1b4d3e]" />
                   <span>관리자 대시보드</span>
                 </button>
               </div>

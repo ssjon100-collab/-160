@@ -1,9 +1,9 @@
 import { Post, UnitType, PremiumFeature, ScheduleStep, SeoConfig, ThemeConfig, SiteContent, InquirySubmission } from '../types';
 
 export const DEFAULT_THEME: ThemeConfig = {
-  accentColor: '#a855f7', // Electric Violet
-  accentColorName: '로열 바이올렛',
-  bgDepth: 'obsidian',
+  accentColor: '#1b4d3e', // Deep Forest Green
+  accentColorName: '딥 포레스트 그린',
+  bgDepth: 'pure-white',
   fontFamily: 'pretendard',
   borderRadius: 'md',
   logoText: '동탄 그웬 160',
@@ -11,12 +11,12 @@ export const DEFAULT_THEME: ThemeConfig = {
 };
 
 export const COLOR_PRESETS = [
-  { name: '로열 바이올렛 (기본)', hex: '#a855f7', glow: 'rgba(168, 85, 247, 0.4)' },
-  { name: '딥 아메시스트', hex: '#9333ea', glow: 'rgba(147, 51, 234, 0.4)' },
-  { name: '네온 퍼플', hex: '#c084fc', glow: 'rgba(192, 132, 252, 0.4)' },
-  { name: '사이버 마젠타', hex: '#e879f9', glow: 'rgba(232, 121, 249, 0.4)' },
-  { name: '미드나잇 인디고', hex: '#818cf8', glow: 'rgba(129, 140, 248, 0.4)' },
-  { name: '샴페인 골드 & 바이올렛', hex: '#f59e0b', glow: 'rgba(245, 158, 11, 0.4)' },
+  { name: '딥 포레스트 그린 (기본)', hex: '#1b4d3e', glow: 'rgba(27, 77, 62, 0.28)' },
+  { name: '파인 에메랄드', hex: '#14532d', glow: 'rgba(20, 83, 45, 0.28)' },
+  { name: '보타닉 세이지', hex: '#2d6a4f', glow: 'rgba(45, 106, 79, 0.28)' },
+  { name: '올리브 모스', hex: '#3a5a40', glow: 'rgba(58, 90, 64, 0.28)' },
+  { name: '미드나잇 파인', hex: '#0f3d30', glow: 'rgba(15, 61, 48, 0.28)' },
+  { name: '포레스트 & 샴페인 골드', hex: '#9a7b3e', glow: 'rgba(154, 123, 62, 0.28)' },
 ];
 
 export const DEFAULT_SEO: SeoConfig = {
